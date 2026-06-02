@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESERT STONES - 서부 오목</title>
+  <!-- Google Fonts: Rye for western feel, Cinzel for stone age epic feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sand dust particle layer -->
+  <div class="bg-particles" id="bg-particles"></div>
+  <!-- Warm heat-haze glow blobs -->
+  <div class="bg-glow"></div>
+
+  <main class="app-container">
+
+    <!-- ═══════════════════════════════════════
+         1. INTRO SCREEN
+    ═══════════════════════════════════════ -->
+    <section id="intro-screen" class="screen active">
+      <div class="wood-panel intro-content">
+
+        <!-- Decorative rope divider top -->
+        <div class="rope-divider"></div>
+
+        <h1 class="game-title">
+          <span class="title-line-1">DESERT</span>
+          <span class="title-line-2">STONES</span>
+        </h1>
+        <p class="game-subtitle">황야의 결투 · 10×10 오목</p>
+
+        <!-- Two stone previews -->
+        <div class="intro-visual">
+          <!-- Obsidian stone (Player) -->
+          <div class="intro-stone-wrap">
+            <div class="stone-preview-dark pulsing"></div>
+            <span class="stone-label">용사</span>
+          </div>
+
+          <!-- Crossed pistols / bones divider SVG -->
+          <div class="intro-vs">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <!-- Crossed bones -->
+              <line x1="8" y1="8" x2="40" y2="40" stroke="#c8a96e" stroke-width="4" stroke-linecap="round"/>
+              <line x1="40" y1="8" x2="8" y2="40" stroke="#c8a96e" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="8"  cy="8"  r="5" fill="#c8a96e"/>
+              <circle cx="40" cy="8"  r="5" fill="#c8a96e"/>
+              <circle cx="8"  cy="40" r="5" fill="#c8a96e"/>
+              <circle cx="40" cy="40" r="5" fill="#c8a96e"/>
+            </svg>
+          </div>
+
+          <!-- Sandstone/Cream stone (CPU) -->
+          <div class="intro-stone-wrap">
+            <div class="stone-preview-light pulsing-delayed"></div>
+            <span class="stone-label">야만인</span>
+          </div>
+        </div>
+
+        <div class="intro-mode-buttons">
+          <button id="btn-vs-cpu" class="btn btn-primary">
+            <span class="btn-text">🤠 VS 컴퓨터</span>
+            <span class="btn-shine"></span>
+          </button>
+          <button id="btn-vs-player" class="btn btn-vs-player">
+            <span class="btn-text">⚔️ 2인 대전 (로컬)</span>
+            <span class="btn-shine"></span>
+          </button>
+        </div>
+
+        <div class="rules-hint">
+          <p>⚔️ 가로, 세로, 대각선으로 먼저 5개의 돌을 놓으면 승리!</p>
+        </div>
+
+        <div class="rope-divider"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         2. GAME SCREEN
+    ═══════════════════════════════════════ -->
+    <section id="game-screen" class="screen">
+      <div class="game-layout">
+
+        <!-- Side Panel -->
+        <div class="wood-panel game-header">
+          <h2 class="mini-title">DESERT <span class="accent">STONES</span></h2>
+
+          <!-- Turn Indicator -->
+          <div class="turn-indicator-box">
+            <div class="player-status active" id="player-user">
+              <div class="stone-indicator indicator-dark"></div>
+              <div class="player-info">
+                <span class="player-name" id="p1-name">⚔️ 용사 (YOU)</span>
+                <span class="turn-label" id="p1-label">YOUR TURN</span>
+              </div>
+            </div>
+
+            <div class="vs-divider">VS</div>
+
+            <div class="player-status" id="player-cpu">
+              <div class="stone-indicator indicator-light"></div>
+              <div class="player-info">
+                <span class="player-name" id="p2-name">💀 야만인 (AI)</span>
+                <span class="turn-label" id="p2-label">THINKING...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="game-controls">
+            <button id="btn-reset" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              다시 시작
+            </button>
+            <button id="btn-home" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              메인 화면
+            </button>
+          </div>
+        </div>
+
+        <!-- Board -->
+        <div class="board-wrapper">
+          <div class="board-container wood-panel">
+            <div id="game-board" class="game-board">
+              <!-- Cells generated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         3. RESULT SCREEN
+    ═══════════════════════════════════════ -->
+    <section id="result-screen" class="screen modal-overlay">
+      <div class="wood-panel modal-content scale-up-anim">
+
+        <div class="result-icon" id="result-icon">🏆</div>
+
+        <h2 id="result-title" class="result-title">YOU WIN!</h2>
+        <p id="result-message" class="result-message">황야를 제패하셨습니다!</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">총 수 (手)</span>
+            <span id="stat-turns" class="stat-value">--</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">소요 시간</span>
+            <span id="stat-time" class="stat-value">--:--</span>
+          </div>
+        </div>
+
+        <div class="modal-buttons">
+          <button id="btn-replay" class="btn btn-primary">
+            <span class="btn-text">🔄 다시 결투</span>
+          </button>
+          <button id="btn-result-home" class="btn btn-secondary">
+            <span class="btn-text">🏠 메인 메뉴</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
